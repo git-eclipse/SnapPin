@@ -554,6 +554,10 @@ void RegisterSettingsClass(HINSTANCE hinst) {
     wc.hCursor = LoadCursorW(nullptr, IDC_ARROW);
     wc.hbrBackground = reinterpret_cast<HBRUSH>(COLOR_WINDOW + 1);
     wc.hIcon = LoadIconW(hinst, MAKEINTRESOURCEW(IDI_APP_ICON));
+    wc.hIconSm = static_cast<HICON>(LoadImageW(
+        hinst, MAKEINTRESOURCEW(IDI_APP_ICON), IMAGE_ICON,
+        GetSystemMetrics(SM_CXSMICON), GetSystemMetrics(SM_CYSMICON),
+        LR_DEFAULTCOLOR | LR_SHARED));
     wc.lpszClassName = kSettingsWindowClass;
     RegisterClassExW(&wc);
     registered = true;

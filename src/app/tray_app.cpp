@@ -277,7 +277,13 @@ struct TrayApp::Impl {
         nid.uID = kTrayIconUid;
         nid.uFlags = NIF_MESSAGE | NIF_ICON | NIF_TIP;
         nid.uCallbackMessage = WM_SNAPPIN_TRAY_ICON;
-        nid.hIcon = LoadIconW(hinstance, MAKEINTRESOURCEW(IDI_APP_ICON));
+        nid.hIcon = static_cast<HICON>(LoadImageW(
+            hinstance, MAKEINTRESOURCEW(IDI_APP_ICON), IMAGE_ICON,
+            GetSystemMetrics(SM_CXSMICON), GetSystemMetrics(SM_CYSMICON),
+            LR_DEFAULTCOLOR | LR_SHARED));
+        if (!nid.hIcon) {
+            nid.hIcon = LoadIconW(hinstance, MAKEINTRESOURCEW(IDI_APP_ICON));
+        }
         wcscpy_s(nid.szTip, L"SnapPin - 截图 / 贴图 / 录屏 / OCR");
         const DWORD op = tray_added ? NIM_MODIFY : NIM_ADD;
         if (Shell_NotifyIconW(op, &nid)) {
@@ -800,6 +806,10 @@ bool TrayApp::Initialize(bool launch_capture_immediately) {
     wc.lpfnWndProc = Impl::HostWndProc;
     wc.hInstance = impl_->hinstance;
     wc.hIcon = LoadIconW(impl_->hinstance, MAKEINTRESOURCEW(IDI_APP_ICON));
+    wc.hIconSm = static_cast<HICON>(LoadImageW(
+        impl_->hinstance, MAKEINTRESOURCEW(IDI_APP_ICON), IMAGE_ICON,
+        GetSystemMetrics(SM_CXSMICON), GetSystemMetrics(SM_CYSMICON),
+        LR_DEFAULTCOLOR | LR_SHARED));
     wc.lpszClassName = kTrayHostClassName;
     if (!RegisterClassExW(&wc) && GetLastError() != ERROR_CLASS_ALREADY_EXISTS) {
         return false;
