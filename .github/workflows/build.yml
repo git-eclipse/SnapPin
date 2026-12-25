@@ -1,0 +1,44 @@
+name: Build Windows x64
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup MSVC x64
+        uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: x64
+
+      - name: Configure CMake
+        run: cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+
+      - name: Build Release
+        run: cmake --build build --parallel
+
+      - name: Run deterministic unit tests
+        run: |
+          .\build\test_annotation.exe
+          .\build\test_scroll.exe
+          .\build\test_common.exe
+
+      - name: Run environment-dependent tests (optional)
+        continue-on-error: true
+        run: |
+          .\build\test_recorder.exe
+          .\build\test_ocr.exe
+
+      - name: Upload SnapPin executable
+        uses: actions/upload-artifact@v4
+        with:
+          name: SnapPin-windows-x64
+          path: build/SnapPin.exe

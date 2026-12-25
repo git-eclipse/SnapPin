@@ -1,0 +1,27 @@
+# Build artifacts
+build/
+out/
+.vs/
+.vscode/
+CMakeUserPresets.json
+
+# Binaries & intermediates
+*.exe
+*.dll
+*.obj
+*.lib
+*.pdb
+*.res
+*.ilk
+*.exp
+
+# Runtime & temp files
+*.log
+*.tmp
+*.bak
+*.user
+*.suo
+
+# OS metadata
+Thumbs.db
+Desktop.ini
