@@ -101,6 +101,12 @@ file(GLOB APP_SOURCES CONFIGURE_DEPENDS
     "${CMAKE_CURRENT_SOURCE_DIR}/src/app/*.cpp"
 )
 
+set_source_files_properties(
+    "${CMAKE_CURRENT_SOURCE_DIR}/resources/app.rc"
+    PROPERTIES OBJECT_DEPENDS
+    "${CMAKE_CURRENT_SOURCE_DIR}/resources/app.ico;${CMAKE_CURRENT_SOURCE_DIR}/resources/app.manifest"
+)
+
 add_executable(SnapPin WIN32
     ${APP_SOURCES}
     "${CMAKE_CURRENT_SOURCE_DIR}/resources/app.rc"
